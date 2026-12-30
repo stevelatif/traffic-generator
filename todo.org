@@ -1,0 +1,18 @@
+* Notes and Todos
+** Implement QOS stuff
+- can we do queues in eBPF ?
+  - yes there is a queue: [[https://docs.aya-rs.dev/aya/maps/queue/struct.queue][Queue]]
+- there is also a [[https://docs.ebpf.io/linux/helper-function/bpf_timer_start/][timer helper]]xs
+- Can we do something like create extra virtual interfaces and then set the
+ bandwidth on those interfaces , then redirect the packets to them
+ bridge them together so we can do X
+
+
+** Cilium approach: 
+Use eBPF map
+Egress TC prog attached to interface
+Lookup endpoint priority
+set skb-priority
+
+
+Use leaky bucket for throttling
